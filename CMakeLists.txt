@@ -6,5 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 find_package(Curses REQUIRED)
 include_directories(${CURSES_INCLUDE_DIR})
 
-add_executable(tetris main.cpp)
+add_executable(tetris main.cpp
+        board.cpp
+        board.hpp)
 target_link_libraries(tetris ${CURSES_LIBRARIES})

@@ -1,0 +1,32 @@
+#include "board.hpp"
+#include <ncurses.h>
+
+Board::Board() : cells(BOARD_H,std::vector<int>(BOARD_W,0)) {}
+
+bool Board::inBounds(int row, int col) const {
+    return row >= 0 && row < BOARD_H && col >= 0 && col <= BOARD_W;
+}
+
+int Board::get(int row, int col) const {
+    return cells[row][col];
+}
+
+void Board::set(int row, int col, int value) {
+    cells[row][col] = value;
+}
+
+void Board::draw(int top, int left) const {
+    for (int r = 0; r < BOARD_H; r++) {
+        mvaddch(top + r, left ,'|');
+        mvaddch(top + r, left + BOARD_W * 2, '|');
+        for (int c = 0; c < BOARD_W; c++) {
+            int value = cells[r][c];
+            if (value != 0) {
+                attron(COLOR_PAIR(value));
+                    mvaddstr(top + r, left + 1 + c, " ");
+                attroff(COLOR_PAIR(value));
+            }
+        }
+    }
+
+}
