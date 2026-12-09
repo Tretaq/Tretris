@@ -1,6 +1,9 @@
 #include <iostream>
 #include <ncurses.h>
-    class  Terminal{
+
+#include "board.hpp"
+
+class  Terminal{
     public:
         Terminal() {
             initscr();
@@ -18,17 +21,21 @@
     };
 int main(){
     Terminal terminal;
+    for (int i = 1  ; i < 7; i++) {
+        init_pair(i,COLOR_BLACK,i);
+    }
+    Board board;
+    for (int c = 0; c  < BOARD_W; c++) {
+        board.set(BOARD_H - 1, c, c % 7 + 1);
+    }
     while (true) {
         int key = getch();
         switch (key) {
             case 'q': return 0;
-            case KEY_LEFT : mvprintw(3,2,"LEFT"); break;
-            case KEY_RIGHT: mvprintw(3,2,"RIGHT"); break;
-            case KEY_UP: mvprintw(3,2,"UP"); break;
-            case KEY_DOWN: mvprintw(3,2,"DOWN"); break;
         }
-        move(3,0);
+        erase();
+        board.draw(2,5);
         refresh();
-
+        napms(16);
     }
 }

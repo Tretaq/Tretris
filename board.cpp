@@ -25,8 +25,11 @@ void Board::draw(int top, int left) const {
                 attron(COLOR_PAIR(value));
                     mvaddstr(top + r, left + 1 + c, " ");
                 attroff(COLOR_PAIR(value));
+            } else {
+                mvaddstr(top + r, left + 1 + c, " .");
             }
         }
     }
+    mvaddch(top + BOARD_H, left ,'+');
 
 }
