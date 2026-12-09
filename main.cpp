@@ -12,6 +12,7 @@ class  Terminal{
             noecho();
             keypad(stdscr,TRUE);
             curs_set(0);
+            timeout(16);
         }
         ~Terminal() {
             endwin();
@@ -30,8 +31,8 @@ int main(){
     }
     while (true) {
         int key = getch();
-        switch (key) {
-            case 'q': return 0;
+        if (key == 'q') {
+            break;
         }
         erase();
         board.draw(2,5);
