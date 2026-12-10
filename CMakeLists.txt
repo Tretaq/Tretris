@@ -8,5 +8,7 @@ include_directories(${CURSES_INCLUDE_DIR})
 
 add_executable(tetris main.cpp
         board.cpp
-        board.hpp)
+        board.hpp
+        Piece.cpp
+        Piece.hpp)
 target_link_libraries(tetris ${CURSES_LIBRARIES})

@@ -23,7 +23,7 @@ void Board::draw(int top, int left) const {
             int value = cells[r][c];
             if (value != 0) {
                 attron(COLOR_PAIR(value));
-                    mvaddstr(top + r, left + 1 + c * 2, " ");
+                    mvaddstr(top + r, left + 1 + c * 2, "  R");
                 attroff(COLOR_PAIR(value));
             } else {
                 mvaddstr(top + r, left + 1 + c * 2, " .");

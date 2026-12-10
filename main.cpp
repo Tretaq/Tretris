@@ -22,7 +22,7 @@ class  Terminal{
     };
 int main(){
     Terminal terminal;
-    for (int i = 1  ; i < 7; i++) {
+    for (int i = 1  ; i <= 7; i++) {
         init_pair(i,COLOR_BLACK,i);
     }
     Board board;
