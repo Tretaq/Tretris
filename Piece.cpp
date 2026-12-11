@@ -48,7 +48,7 @@ namespace {
 
 Piece::Piece(int type): type_(type), row_(0),col_(0),shape_(shapeFor(type)) {
     int n = static_cast<int>(shape_.size());
-    col_ = BOARD_W -n /2;
+    col_ = (BOARD_W - n) /2;
 }
 
 void Piece::rotateCW() {
@@ -73,7 +73,7 @@ void Piece::draw(int top, int left){
         for (int r = 0 ; r < n ; r++){
             for (int c = 0 ; c < n ; c++){
                 if (shape_[r][c] != 0){
-                    mvaddstr(top + row_ + r, left + 1 + (col_ + c),"  ");
+                    mvaddstr(top + row_ + r, left + 1 + (col_ + c) * 2,"  ");
                 }
             }
         }
