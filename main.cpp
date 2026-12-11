@@ -41,29 +41,30 @@ int main(){
             break;
         }
         switch (key) {
-            case KEY_LEFT: if (!board.collides(piece,-1,0)) piece.move(0,-1);break;
-            case KEY_RIGHT:if (!board.collides(piece,1,0)) piece.move(0,1); break;
+            case KEY_LEFT: if (!board.collides(piece,0,-1)) piece.move(0,-1);break;
+            case KEY_RIGHT:if (!board.collides(piece,0,1)) piece.move(0,1); break;
             case KEY_DOWN:
-                if (!board.collides(piece,0,1)) piece.move(1,0);
+                if (!board.collides(piece,1,0)) piece.move(1,0);
                 break;
             case KEY_UP: {
                 Piece rotated = piece;
                 rotated.rotateCW();
-                if (board.collides(rotated,0,0)) piece = rotated;
+                if (!board.collides(rotated,0,0)) piece = rotated;
                 break;
             }
-            case ' ': piece = Piece(dist(rng)); break;
+            case ' ' : piece = Piece(dist(rng)); break;
         }
         auto now = Clock::now();
         auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - lastDrop).count();
-        lastDrop = now;
         if (elapsed >= intervalMs) {
-            if (!board.collides(piece,0,1)) piece.move(1,0);
-
+            if (!board.collides(piece,1,0)) piece.move(1,0);
+            lastDrop = now;
         }
         erase();
         board.draw(2,5);
         piece.draw(2,5);
+        mvprintw(1,30, "interval: %d ms", intervalMs);
+        mvprintw(2,30, "col: %d row: %d, stuck: %d", piece.col(),piece.row(), board.collides(piece,0,0));
         refresh();
     }
 }
