@@ -35,5 +35,20 @@ void Board::draw(int top, int left) const {
         mvaddch(top + BOARD_H, left + 1 + i, '-');
     }
     mvaddch(top + BOARD_H, left + 1 + BOARD_W * 2, '+');
+}
 
+bool Board::collides(const Piece &piece, int dRow, int dCol) const {
+    const auto& shape = piece.shape();
+    int n = static_cast<int>(shape.size());
+    for (int r = 0 ; r < n ; r++) {
+        for (int c = 0 ; c < n  ; c++) {
+            if (shape[r][c] == 0) continue;
+            int boardRow = piece.row() + r;
+            int boardCol = piece.col() + c;
+            if (get(boardRow,boardCol) != 0 || !inBounds(boardRow,boardCol)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
