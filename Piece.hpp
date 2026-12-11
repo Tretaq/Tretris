@@ -10,7 +10,7 @@ public:
     int type() const;
     int row() const;
     int col() const;
-    const std::pmr::vector<std::vector<int>> shape() const;
+    const std::vector<std::vector<int>> shape() const;
 private:
     int type_;
     int row_;
