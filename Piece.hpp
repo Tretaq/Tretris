@@ -6,7 +6,7 @@ public:
     Piece(int type);
     void move(int dRow, int dCol);
     void draw (int top, int left);
-
+    void rotateCW();
     int type() const;
     int row() const;
     int col() const;
