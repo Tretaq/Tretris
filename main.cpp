@@ -1,3 +1,4 @@
+#include <chrono>
 #include <iostream>
 #include <ncurses.h>
 #include <random>
@@ -29,20 +30,34 @@ int main(){
     }
     std::mt19937 rng(std::random_device{}());
     std::uniform_int_distribution<int> dist(1, 7);
+    using Clock = std::chrono::steady_clock;
+    int intervalMs = 500;
+    auto lastDrop = Clock::now();
     Board board;
     Piece piece (dist(rng));
-
     while (true) {
         int key = getch();
         if (key == 'q') {
             break;
         }
         switch (key) {
-            case KEY_UP: piece.rotateCW(); break;
-            case KEY_LEFT: piece.move(0,-1);break;
-            case KEY_RIGHT: piece.move(0,1); break;
-            case KEY_DOWN: piece.move(1,0); break;
+            case KEY_LEFT: if (!board.collides(piece,-1,0)) piece.move(0,-1);break;
+            case KEY_RIGHT:if (!board.collides(piece,1,0)) piece.move(0,1); break;
+            case KEY_DOWN:
+                if (!board.collides(piece,0,1)) piece.move(1,0);
+                break;
+            case KEY_UP: {
+                Piece rotated = piece;
+                rotated.rotateCW();
+                if (board.collides(rotated,0,0)) piece = rotated;
+                break;
+            }
             case ' ': piece = Piece(dist(rng)); break;
+        }
+        auto now = Clock::now();
+        auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - lastDrop).count();
+        if (elapsed >= intervalMs) {
+            if (!board.collides(piece,0,1)) piece.move(0,1);
         }
         erase();
         board.draw(2,5);
