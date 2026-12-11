@@ -31,13 +31,18 @@ int main(){
     std::uniform_int_distribution<int> dist(1, 7);
     Board board;
     Piece piece (dist(rng));
-    for (int c = 0; c  < BOARD_W; c++) {
-        board.set(BOARD_H - 1, c, c % 7 + 1);
-    }
+
     while (true) {
         int key = getch();
         if (key == 'q') {
             break;
+        }
+        switch (key) {
+            case KEY_UP: piece.rotateCW(); break;
+            case KEY_LEFT: piece.move(0,-1);break;
+            case KEY_RIGHT: piece.move(0,1); break;
+            case KEY_DOWN: piece.move(1,0); break;
+            case ' ': piece = Piece(dist(rng)); break;
         }
         erase();
         board.draw(2,5);

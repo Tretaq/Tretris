@@ -51,6 +51,17 @@ Piece::Piece(int type): type_(type), row_(0),col_(0),shape_(shapeFor(type)) {
     col_ = BOARD_W -n /2;
 }
 
+void Piece::rotateCW() {
+    int n = static_cast<int>(shape().size());
+    std::vector<std::vector<int>> rotaded(n,std::vector<int>(n,0));
+    for (int r = 0; r < n; r++) {
+        for (int c = 0; c < n; c++) {
+            rotaded[c][n-1-r] = shape_[r][c];
+        }
+    }
+    shape_ = rotaded;
+}
+
 void Piece::move(int dRow, int dCol){
     row_ += dRow;
     col_ += dCol;
