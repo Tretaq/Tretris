@@ -56,8 +56,10 @@ int main(){
         }
         auto now = Clock::now();
         auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - lastDrop).count();
+        lastDrop = now;
         if (elapsed >= intervalMs) {
-            if (!board.collides(piece,0,1)) piece.move(0,1);
+            if (!board.collides(piece,0,1)) piece.move(1,0);
+
         }
         erase();
         board.draw(2,5);

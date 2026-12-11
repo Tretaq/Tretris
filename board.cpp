@@ -43,8 +43,8 @@ bool Board::collides(const Piece &piece, int dRow, int dCol) const {
     for (int r = 0 ; r < n ; r++) {
         for (int c = 0 ; c < n  ; c++) {
             if (shape[r][c] == 0) continue;
-            int boardRow = piece.row() + r;
-            int boardCol = piece.col() + c;
+            int boardRow = r ;
+            int boardCol = c ;// HERES THE BUG
             if (get(boardRow,boardCol) != 0 || !inBounds(boardRow,boardCol)) {
                 return true;
             }
