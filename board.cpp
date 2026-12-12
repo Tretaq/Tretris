@@ -84,3 +84,4 @@ int Board::clearLines() {
     }
     return cleared;
 }
+

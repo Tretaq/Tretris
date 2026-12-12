@@ -11,6 +11,7 @@ public:
     int row() const;
     int col() const;
     const std::vector<std::vector<int>> shape() const;
+    void drawPreview(int top, int left) const;
 private:
     int type_;
     int row_;

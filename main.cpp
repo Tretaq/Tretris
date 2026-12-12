@@ -35,6 +35,7 @@ int main(){
     auto lastDrop = Clock::now();
     Board board;
     Piece piece (dist(rng));
+    Piece next(dist(rng));
     bool running = true;
     int score = 0;
     int totalLines = 0;
@@ -44,6 +45,9 @@ int main(){
         int cleared = board.clearLines();
         totalLines += cleared;
         score += lineScores[std::clamp(cleared,0,5)];
+
+        piece = next;
+        next = Piece(dist(rng));
         piece = Piece(dist(rng));
         lastDrop = Clock::now();
         return board.collides(piece,0,0);
@@ -88,6 +92,9 @@ int main(){
         mvprintw(1,30, "interval: %d ms", intervalMs);
         mvprintw(4,30,"score: %d", score);
         mvprintw(5,30, "lines: %d", totalLines);
+        mvprintw(8,30,"NEXT");
+        next.drawPreview(9,30);
+
         refresh();
     }
 }
