@@ -58,8 +58,8 @@ void Board::lock(const Piece &piece) {
     int n = static_cast<int>(shape.size());
     for (int r = 0 ; r < n ; r++) {
         for (int c = 0 ; c < n ; c++) {
-            if (shape[r][c] == 0) continue;
-            set(piece.row() + c, piece.col() + r, 1);
+            if ( shape[r][c] == 0) continue;
+            set(piece.row() + r, piece.col() + c ,1);
         }
     }
 }
