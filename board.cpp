@@ -11,7 +11,7 @@ int Board::get(int row, int col) const {
     return cells[row][col];
 }
 
-void Board::set(int row, int col, int value) {
+void Board:: set(int row, int col, int value) {
     cells[row][col] = value;
 }
 
@@ -51,4 +51,15 @@ bool Board::collides(const Piece &piece, int dRow, int dCol) const {
         }
     }
     return false;
+}
+
+void Board::lock(const Piece &piece) {
+    const auto& shape = piece.shape();
+    int n = static_cast<int>(shape.size());
+    for (int r = 0 ; r < n ; r++) {
+        for (int c = 0 ; c < n ; c++) {
+            if (shape[r][c] == 0) continue;
+            set(piece.row() + c, piece.col() + r, 1);
+        }
+    }
 }

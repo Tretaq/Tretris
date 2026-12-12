@@ -13,6 +13,7 @@ public:
     void set(int row, int col, int value);
     void draw(int top, int left) const;
     bool collides(const Piece& piece, int dRow, int dCol) const;
+    void lock(const Piece& piece);
 private:
     std::vector<std::vector<int>> cells;
 };

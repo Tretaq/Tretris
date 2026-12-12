@@ -35,6 +35,13 @@ int main(){
     auto lastDrop = Clock::now();
     Board board;
     Piece piece (dist(rng));
+    bool running = true;
+    auto lockAndSpawn = [&]() {
+        board.lock(piece);
+        piece = Piece(dist(rng));
+        lastDrop = Clock::now();
+        return board.collides(piece,0,0);
+    };
     while (true) {
         int key = getch();
         if (key == 'q') {
@@ -53,11 +60,17 @@ int main(){
                 break;
             }
             case ' ' : piece = Piece(dist(rng)); break;
+            case '=': intervalMs = std::min(5000, intervalMs + 50); break;;
+            case '-': intervalMs = std::max(0,intervalMs - 50); break;
         }
         auto now = Clock::now();
         auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - lastDrop).count();
         if (elapsed >= intervalMs) {
-            if (!board.collides(piece,1,0)) piece.move(1,0);
+            if (!board.collides(piece,1,0)) {
+                piece.move(1,0);
+            } else if (!lockAndSpawn()) {
+                running = false;
+            }
             lastDrop = now;
         }
         erase();
