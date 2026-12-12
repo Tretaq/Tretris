@@ -63,3 +63,22 @@ void Board::lock(const Piece &piece) {
         }
     }
 }
+
+bool Board::rowFull(int row) const {
+    for (int c = BOARD_W; c >= 0 ; c--) {
+        if (cells[row][c] == 0) return false;
+    }
+    return true;
+}
+
+int Board::clearLines() {
+    int cleared = 0;
+    for (int r = BOARD_H - 1; r >= 0; r--) {
+        if (rowFull(r)) {
+            cells.erase(cells.begin() + r);
+            cells.insert(cells.begin(), std::vector<int>(BOARD_W,0));
+            cleared++;
+        }
+    }
+    return cleared;
+}

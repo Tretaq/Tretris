@@ -20,7 +20,7 @@ class  Terminal{
         ~Terminal() {
             endwin();
         }
-    Terminal(const Terminal&) = delete;
+        Terminal(const Terminal&) = delete;
         Terminal& operator=(const Terminal&) = delete;
     };
 int main(){
@@ -36,13 +36,19 @@ int main(){
     Board board;
     Piece piece (dist(rng));
     bool running = true;
+    int score = 0;
+    int totalLines = 0;
+    const int lineScores[5] = {0,100,300,500,800};
     auto lockAndSpawn = [&]() {
         board.lock(piece);
+        int cleared = board.clearLines();
+        totalLines += 1;
+        score += lineScores[cleared - 1];
         piece = Piece(dist(rng));
         lastDrop = Clock::now();
         return board.collides(piece,0,0);
     };
-    while (true) {
+    while (running) {
         int key = getch();
         if (key == 'q') {
             break;
@@ -77,7 +83,8 @@ int main(){
         board.draw(2,5);
         piece.draw(2,5);
         mvprintw(1,30, "interval: %d ms", intervalMs);
-        mvprintw(2,30, "col: %d row: %d, stuck: %d", piece.col(),piece.row(), board.collides(piece,0,0));
+        mvprintw(4,30,"score: %d", score);
+        mvprintw(5,30, "lines: %d", totalLines);
         refresh();
     }
 }

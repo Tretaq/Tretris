@@ -14,6 +14,8 @@ public:
     void draw(int top, int left) const;
     bool collides(const Piece& piece, int dRow, int dCol) const;
     void lock(const Piece& piece);
+    int clearLines();
+    bool rowFull(int row) const;
 private:
     std::vector<std::vector<int>> cells;
 };
