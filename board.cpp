@@ -73,7 +73,8 @@ bool Board::rowFull(int row) const {
 
 int Board::clearLines() {
     int cleared = 0;
-    for (int r = BOARD_H - 1; r >= 0; r--) {
+    int r = BOARD_H - 1;
+    while (r >= 0) {
         if (rowFull(r)) {
             cells.erase(cells.begin() + r);
             cells.insert(cells.begin(), std::vector<int>(BOARD_W,0));

@@ -54,7 +54,7 @@ int main(){
         int level = levelFor(totalLines);
         int cleared = board.clearLines();
         totalLines += cleared;
-        score += lineScores[cleared] * level;
+        score += lineScores[std::clamp(cleared,0,4)] * level;
         piece = next;
         next = Piece(dist(rng));
         lastDrop = Clock::now();
