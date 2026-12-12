@@ -65,7 +65,7 @@ void Board::lock(const Piece &piece) {
 }
 
 bool Board::rowFull(int row) const {
-    for (int c = BOARD_W; c >= 0 ; c--) {
+    for (int c = BOARD_W -1 ; c >= 0 ; c--) {
         if (cells[row][c] == 0) return false;
     }
     return true;

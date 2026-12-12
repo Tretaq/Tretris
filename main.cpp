@@ -1,5 +1,5 @@
 #include <chrono>
-#include <iostream>
+#include <bits/stdc++.h>
 #include <ncurses.h>
 #include <random>
 
@@ -42,8 +42,8 @@ int main(){
     auto lockAndSpawn = [&]() {
         board.lock(piece);
         int cleared = board.clearLines();
-        totalLines += 1;
-        score += lineScores[cleared - 1];
+        totalLines += cleared;
+        score += lineScores[std::clamp(cleared,0,5)];
         piece = Piece(dist(rng));
         lastDrop = Clock::now();
         return board.collides(piece,0,0);
@@ -65,7 +65,10 @@ int main(){
                 if (!board.collides(rotated,0,0)) piece = rotated;
                 break;
             }
-            case ' ' : piece = Piece(dist(rng)); break;
+            case ' ' :
+                while (!board.collides(piece,1,0)) piece.move(1,0);
+                if (lockAndSpawn()) running = false;
+                break;
             case '=': intervalMs = std::min(5000, intervalMs + 50); break;;
             case '-': intervalMs = std::max(0,intervalMs - 50); break;
         }
@@ -74,7 +77,7 @@ int main(){
         if (elapsed >= intervalMs) {
             if (!board.collides(piece,1,0)) {
                 piece.move(1,0);
-            } else if (!lockAndSpawn()) {
+            } else if (lockAndSpawn()) {
                 running = false;
             }
             lastDrop = now;
