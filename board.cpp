@@ -59,7 +59,7 @@ void Board::lock(const Piece &piece) {
     for (int r = 0 ; r < n ; r++) {
         for (int c = 0 ; c < n ; c++) {
             if ( shape[r][c] == 0) continue;
-            set(piece.row() + r, piece.col() + c ,1);
+            set(piece.row() + r, piece.col() + c , piece.type());
         }
     }
 }
@@ -78,6 +78,8 @@ int Board::clearLines() {
             cells.erase(cells.begin() + r);
             cells.insert(cells.begin(), std::vector<int>(BOARD_W,0));
             cleared++;
+        } else {
+            r--;
         }
     }
     return cleared;
