@@ -23,9 +23,23 @@ int intervalFor(int level) {
 void initColors() {
     const short bg[8] = {0, COLOR_CYAN, COLOR_YELLOW, COLOR_MAGENTA,COLOR_GREEN,COLOR_RED,COLOR_BLUE,208};
     for (int i = 1; i <= 7 ; i++) {
-        init_pair(i, COLOR_BLACK, bg[i]);
+        init_pair(static_cast<short>(i), COLOR_BLACK, bg[i]);
     }
-    init_pair(8, COLOR_BLACK, COLOR_BLACK);
+    init_pair(8, COLOR_BLACK, COLOR_WHITE);
+}
+bool tryRotate(const Board& board, Piece& piece) {
+    Piece rotated = piece;
+    rotated.rotateCW();
+    const int kicks[][2] = {{0,0}, {0,-1},{0,1},{0,-2},{0,2},{-1,0}};
+    for (const auto& k : kicks) {
+        Piece c = rotated;
+        c.move(k[0],k[1]);
+        if (!board.collides(c,0,0)) {
+            piece = c;
+            return true;
+        }
+    }
+    return false;
 }
 
 int main(){
@@ -86,9 +100,7 @@ int main(){
                         if (!board.collides(piece,1,0)) piece.move(1,0);
                         break;
                     case KEY_UP: case 'w': {
-                        Piece rotated = piece;
-                        rotated.rotateCW();
-                        if (!board.collides(rotated,0,0)) piece = rotated;
+                        tryRotate(board,piece);
                         break;
                     }
                     case ' ' :
