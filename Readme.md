@@ -2,6 +2,12 @@
 
 A terminal Tetris clone written in C++17 with ncurses. It runs entirely in terminal. 
 
+## Demo
+
+https://github.com/Tretaq/Tretris/releases/tag/v1.1.0
+
+![img.png](img.png)
+
 ## Features
 
 - All 7 tetrominoes in classic colours
