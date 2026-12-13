@@ -6,12 +6,11 @@
 #include "board.hpp"
 #include "terminal.hpp"
 
-// bugs = i dont know why but it dosnt delete some lines sometimes
 constexpr int BOARD_TOP = 2;
 constexpr int BOARD_LEFT = 5;
 constexpr int PANEL_COL = 30;
 
-enum class State {Playing, GameOver};
+enum class State {Playing, GameOver, Paused};
 
 int levelFor(int totalLines) {
     return totalLines /10 + 1;
@@ -70,53 +69,68 @@ int main(){
         }
         if (state == State::GameOver) {
             if (key == 'r') resetGame();
+        } else if (state == State::Paused) {
+          if (key == 'p') {
+              state = State::Playing;
+              lastDrop = Clock::now();
+          }
         } else {
-            switch (key) {
-                case KEY_LEFT: if (!board.collides(piece,0,-1)) piece.move(0,-1);break;
-                case KEY_RIGHT:if (!board.collides(piece,0,1)) piece.move(0,1); break;
-                case KEY_DOWN:
-                    if (!board.collides(piece,1,0)) piece.move(1,0);
-                    break;
-                case KEY_UP: {
-                    Piece rotated = piece;
-                    rotated.rotateCW();
-                    if (!board.collides(rotated,0,0)) piece = rotated;
-                    break;
-                }
-                case ' ' :
-                    while (!board.collides(piece,1,0)) piece.move(1,0);
-                    if (lockAndSpawn()) state = State::GameOver;
-                    break;
-            }
-            erase();
-            board.draw(BOARD_TOP,BOARD_LEFT);
-            if (state == State::Playing) {
-                int intervalMs = intervalFor(levelFor(totalLines));
-                auto now = Clock::now();
-                auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - lastDrop).count();
-                if (elapsed >= intervalMs) {
-                    if (!board.collides(piece,1,0)) {
-                        piece.move(1,0);
-                    } else if (lockAndSpawn()) {
-                        state = State::GameOver;
+            if (key == 'p') {
+                state = State::Paused;
+
+            } else {
+                switch (key) {
+                    case KEY_LEFT: case 'a': if (!board.collides(piece,0,-1)) piece.move(0,-1);break;
+                    case KEY_RIGHT: case 'd':if (!board.collides(piece,0,1)) piece.move(0,1); break;
+                    case KEY_DOWN: case 's':
+                        if (!board.collides(piece,1,0)) piece.move(1,0);
+                        break;
+                    case KEY_UP: case 'w': {
+                        Piece rotated = piece;
+                        rotated.rotateCW();
+                        if (!board.collides(rotated,0,0)) piece = rotated;
+                        break;
                     }
-                    lastDrop = now;
+                    case ' ' :
+                        while (!board.collides(piece,1,0)) piece.move(1,0);
+                        if (lockAndSpawn()) state = State::GameOver;
+                        break;
+                }
+                if (state == State::Playing) {
+                    int intervalMs = intervalFor(levelFor(totalLines));
+                    auto now = Clock::now();
+                    auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - lastDrop).count();
+                    if (elapsed >= intervalMs) {
+                        if (!board.collides(piece,1,0)) {
+                            piece.move(1,0);
+                        } else if (lockAndSpawn()) {
+                            state = State::GameOver;
+                        }
+                        lastDrop = now;
+                    }
                 }
             }
         }
-
-
-        if (state == State::Playing) piece.draw(2,5);
-        mvprintw(4,30,"score: %d", score);
-        mvprintw(5,30, "lines: %d", totalLines);
-        mvprintw(6,30, "level: %d",levelFor(totalLines));
-        mvprintw(8,30,"NEXT");
-        next.drawPreview(9,30);
-        if (state == State::GameOver) {
-            mvprintw(12,30,"GAME OVER");
-            mvprintw(13,30,"r: restart  q: quit");
+        erase();
+        board.draw(BOARD_TOP,BOARD_LEFT);
+        if (state != State::GameOver) {
+            Piece ghost = piece;
+            while (!board.collides(ghost,1,0)) ghost.move(1,0);
+            ghost.drawGhost(BOARD_TOP,BOARD_LEFT);
+            piece.draw(BOARD_TOP,BOARD_LEFT);
         }
-
+        mvprintw(4,PANEL_COL,"score: %d", score);
+        mvprintw(5,PANEL_COL, "lines: %d", totalLines);
+        mvprintw(6,PANEL_COL, "level: %d",levelFor(totalLines));
+        mvprintw(8,PANEL_COL,"NEXT");
+        next.drawPreview(9,PANEL_COL);
+        if (state == State::Paused) {
+            mvprintw(12, PANEL_COL,"PAUSED");
+        }
+        if (state == State::GameOver) {
+            mvprintw(12,PANEL_COL,"GAME OVER");
+            mvprintw(13,PANEL_COL,"r: restart  q: quit");
+        }
         refresh();
     }
 }

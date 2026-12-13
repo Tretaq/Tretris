@@ -114,13 +114,13 @@ void Piece::drawPreview(int top, int left) const {
 
 void Piece::drawGhost(int top, int left) const {
 int n = static_cast<int>(shape_.size());
-    attron(COLOR_PAIR(8) | A_DIM);
+    attron(A_DIM);
     for (int r = 0 ; r < n ; r++) {
         for (int c = 0 ; c < n; c++) {
             if (shape_[r][c] != 0) {
-                mvaddstr(top + row_, left + 1 + (col_ + c) * 2, "[]");
+                mvaddstr(top + row_ + r, left + 1 + (col_ + c) * 2, "[]");
             }
         }
     }
-    attroff(COLOR_PAIR(8) | A_DIM);
+    attroff(A_DIM);
 }
