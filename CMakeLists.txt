@@ -10,5 +10,8 @@ add_executable(tetris main.cpp
         board.cpp
         board.hpp
         Piece.cpp
-        Piece.hpp)
+        Piece.hpp
+        terminal.cpp
+        terminal.hpp)
 target_link_libraries(tetris ${CURSES_LIBRARIES})
+target_compile_options(tetris PRIVATE -Wall -Wextra)

@@ -4,8 +4,12 @@
 #include <random>
 #include "Piece.hpp"
 #include "board.hpp"
+#include "terminal.hpp"
 
 // bugs = i dont know why but it dosnt delete some lines sometimes
+constexpr int BOARD_TOP = 2;
+constexpr int BOARD_LEFT = 5;
+constexpr int PANEL_COL = 30;
 
 enum class State {Playing, GameOver};
 
@@ -15,28 +19,18 @@ int levelFor(int totalLines) {
 int intervalFor(int level) {
     return std::max(100, 550 - level * 50);
 }
-class  Terminal{
-    public:
-        Terminal() {
-            initscr();
-            start_color();
-            cbreak();
-            noecho();
-            keypad(stdscr,TRUE);
-            curs_set(0);
-            timeout(16);
-        }
-        ~Terminal() {
-            endwin();
-        }
-        Terminal(const Terminal&) = delete;
-        Terminal& operator=(const Terminal&) = delete;
-    };
+
+void initColors() {
+    const short bg[8] = {0, COLOR_CYAN, COLOR_YELLOW, COLOR_MAGENTA,COLOR_GREEN,COLOR_RED,COLOR_BLUE,208};
+    for (int i = 1; i <= 7 ; i++) {
+        init_pair(i, COLOR_BLACK, bg[i]);
+    }
+    init_pair(8, COLOR_BLACK, COLOR_BLACK);
+}
+
 int main(){
     Terminal terminal;
-    for (int i = 1  ; i <= 7; i++) {
-        init_pair(i,COLOR_BLACK,i);
-    }
+    initColors();
     std::mt19937 rng(std::random_device{}());
     std::uniform_int_distribution<int> dist(1, 7);
     using Clock = std::chrono::steady_clock;
@@ -94,6 +88,8 @@ int main(){
                     if (lockAndSpawn()) state = State::GameOver;
                     break;
             }
+            erase();
+            board.draw(BOARD_TOP,BOARD_LEFT);
             if (state == State::Playing) {
                 int intervalMs = intervalFor(levelFor(totalLines));
                 auto now = Clock::now();
@@ -108,8 +104,8 @@ int main(){
                 }
             }
         }
-        erase();
-        board.draw(2,5);
+
+
         if (state == State::Playing) piece.draw(2,5);
         mvprintw(4,30,"score: %d", score);
         mvprintw(5,30, "lines: %d", totalLines);
