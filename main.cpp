@@ -5,6 +5,7 @@
 #include "Piece.hpp"
 #include "board.hpp"
 #include "terminal.hpp"
+#include "bag.hpp"
 
 constexpr int BOARD_TOP = 2;
 constexpr int BOARD_LEFT = 5;
@@ -30,13 +31,12 @@ void initColors() {
 int main(){
     Terminal terminal;
     initColors();
-    std::mt19937 rng(std::random_device{}());
-    std::uniform_int_distribution<int> dist(1, 7);
+    Bag bag;
     using Clock = std::chrono::steady_clock;
     auto lastDrop = Clock::now();
     Board board;
-    Piece piece (dist(rng));
-    Piece next(dist(rng));
+    Piece piece (bag.next());
+    Piece next(bag.next());
     State state = State::Playing;
     bool running = true;
     int score = 0;
@@ -49,13 +49,13 @@ int main(){
         totalLines += cleared;
         score += lineScores[std::clamp(cleared,0,4)] * level;
         piece = next;
-        next = Piece(dist(rng));
+        next = Piece(bag.next());
         lastDrop = Clock::now();
         return board.collides(piece,0,0);
     };
     auto resetGame = [&]() {
-        piece = Piece(dist(rng));
-        next = Piece(dist(rng));
+        piece = Piece(bag.next());
+        next = Piece(bag.next());
         score = 0;
         totalLines = 0;
         lastDrop = Clock::now();
